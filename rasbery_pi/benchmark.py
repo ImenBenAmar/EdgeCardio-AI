@@ -229,4 +229,17 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model_path", default="models/onnx/lightecgnet.onnx")
+    parser.add_argument("--sample_ecg_path", default="data/sample_ecg.npy")
+    parser.add_argument("--n_warmup", type=int, default=10)
+    parser.add_argument("--n_runs", type=int, default=100)
+    args = parser.parse_args()
+
+    benchmark_raspberry_pi(
+        model_path=args.model_path,
+        sample_ecg_path=args.sample_ecg_path,
+        n_warmup=args.n_warmup,
+        n_runs=args.n_runs
+    )
