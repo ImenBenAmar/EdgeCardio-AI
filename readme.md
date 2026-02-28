@@ -105,9 +105,8 @@ EdgeCardio-AI/
 │   │   └── lightecgnet_final.pth
 │   └── onnx/
 │       ├── lightecgnet.onnx    # 🎯 Modèle ONNX (déploiement)
-│       ├── lightecgnet_fp16.onnx    # Quantization FP16
 │       ├── lightecgnet_int8.onnx    # Quantization INT8
-│       └── lightecgnet_simplified.onnx
+│       
 │
 ├── rasbery_pi/
 │   ├── benchmark.py            # ⏱️ Benchmark de latence (Raspberry Pi 5)
