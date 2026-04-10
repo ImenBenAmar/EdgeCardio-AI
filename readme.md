@@ -1,259 +1,261 @@
 # 🫀 EdgeCardio-AI
 
-> **Lightweight Deep Learning for Real-Time ECG Classification on Raspberry Pi 5**
+> **Lightweight Deep Learning for Real-Time 12-Lead ECG Classification on Raspberry Pi 5**
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![ONNX](https://img.shields.io/badge/ONNX-1.17-green.svg)](https://onnx.ai/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**EdgeCardio-AI** est une solution d'intelligence artificielle optimisée pour la classification d'ECG (électrocardiogramme) 12-dérivations sur Raspberry Pi 5. Le projet utilise un réseau de neurones ultra-léger (LightECGNet) combinant CNN et MLP pour diagnostiquer 5 pathologies cardiaques avec une latence **< 2ms** et une précision (Macro-AUC) **> 90%**.
+**EdgeCardio-AI** is an AI solution optimized for 12-lead ECG classification directly on Raspberry Pi 5 hardware. It features **LightECGNet** — an ultra-lightweight hybrid CNN/MLP neural network — capable of diagnosing 5 major cardiac conditions with sub-2ms inference latency and a Macro-AUC exceeding 90%, fully compliant with the PhysioNet Challenge 2025 edge-deployment constraints.
 
 ---
 
-## 📊 Performance du Modèle
+## 📊 Model Performance
 
-| Métrique | Cible | Résultat | Status |
-|----------|-------|----------|--------|
-| **Macro-AUC** | > 0.85 | **0.9046** | ✅ **+6.4%** |
-| **Latence (CPU)** | < 200 ms | **1.82 ms** | ✅ **110x plus rapide** |
-| **Taille Modèle** | < 100 MB | **1.08 MB** | ✅ **93x plus léger** |
-| **Paramètres** | Minimal | **270,628** | ✅ Ultra-lightweight |
-| **Throughput** | - | **549 inférences/sec** | ✅ Edge-ready |
+| Metric | Target | Result | Status |
+|---|---|---|---|
+| **Macro-AUC** | > 0.85 | **0.9046** | ✅ +6.4% above target |
+| **Inference Latency (CPU)** | < 200 ms | **1.82 ms** | ✅ 110× faster than target |
+| **Model Size** | < 100 MB | **1.08 MB** | ✅ 93× smaller than limit |
+| **Parameter Count** | Minimal | **270,628** | ✅ Ultra-lightweight |
+| **Throughput** | — | **549 inferences/sec** | ✅ Edge-ready |
 
 ---
 
-## 🎯 Objectif du Projet
+## 🎯 Project Overview
 
-Ce projet répond aux contraintes du **PhysioNet Challenge 2025** :
-- ✅ Classification temps-réel sur **Raspberry Pi 5**
-- ✅ Latence **< 200ms** par inférence
-- ✅ Modèle compact **< 100MB**
-- ✅ Diagnostic de 5 pathologies cardiaques majeures
+EdgeCardio-AI addresses the strict constraints of the **PhysioNet Challenge 2025**, targeting real-world deployment on resource-constrained edge devices:
 
-### Classes Diagnostiques
+- ✅ Real-time classification on **Raspberry Pi 5**
+- ✅ Inference latency **< 200 ms** per sample
+- ✅ Compact model footprint **< 100 MB**
+- ✅ Diagnostic coverage of **5 major cardiac pathologies**
 
-| Classe | Description | Prévalence |
-|--------|-------------|------------|
-| **NORM** | Normal | 44% |
-| **MI** | Myocardial Infarction (Infarctus) | 20% |
-| **STTC** | ST/T Change | 18% |
+### Diagnostic Classes
+
+| Class | Description | Prevalence |
+|---|---|---|
+| **NORM** | Normal sinus rhythm | 44% |
+| **MI** | Myocardial Infarction | 20% |
+| **STTC** | ST-segment / T-wave Change | 18% |
 | **CD** | Conduction Disturbance | 17% |
 | **HYP** | Hypertrophy | 8% |
 
 ---
 
-## 🚀 Installation & Utilisation
+## 🚀 Installation & Usage
 
-### Option 1: Entraînement Complet (Local)
+### Option 1 — Full Training Pipeline (Local)
 
 ```bash
-# 1. Cloner le projet
+# 1. Clone the repository
 git clone https://github.com/yourusername/EdgeCardio-AI.git
 cd EdgeCardio-AI
 
-# 2. Installer les dépendances
+# 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Télécharger le dataset PTB-XL (Kaggle)
+# 3. Download the PTB-XL dataset (via Kaggle) and run the full pipeline
 python main.py --use-kaggle --epochs 50
 
-# 4. Le script complet effectue:
-#    - Téléchargement automatique (Kaggle)
-#    - Prétraitement des données
-#    - Entraînement du modèle
-#    - Export ONNX
-#    - Benchmark de latence
+# The pipeline automatically handles:
+#   - Dataset download (Kaggle API)
+#   - Signal preprocessing
+#   - Model training
+#   - ONNX export
+#   - Latency benchmarking
 ```
 
-### Option 2: Utilisation du Modèle Pré-entraîné
+### Option 2 — Inference with Pre-trained Model
 
 ```bash
-# 1. Télécharger le modèle ONNX pré-entraîné
+# 1. Download the pre-trained ONNX model
 wget https://github.com/yourusername/EdgeCardio-AI/releases/download/v1.0/lightecgnet.onnx \
   -O models/onnx/lightecgnet.onnx
 
-# 2. Lancer l'application Streamlit
+# 2. Launch the Streamlit application
 streamlit run app.py
 
-# 3. Benchmark de performance
+# 3. Run the performance benchmark
 python rasbery_pi/benchmark.py --n_runs 100
 ```
 
 ---
 
-## 📁 Structure du Projet
+## 📁 Project Structure
 
 ```
 EdgeCardio-AI/
-├── app.py                      # 🎨 Application Streamlit (UI interactive)
-├── main.py                     # 🚀 Pipeline complet (train + export + benchmark)
-├── Dockerfile                  # 🐳 Environnement Docker (émulation Raspberry Pi)
-├── ecg.ipynb                   # 📓 Notebook d'exploration (EDA)
-├── requirements.txt            # 📦 Dépendances Python (training)
-├── requirements_rpi.txt        # 📦 Dépendances Raspberry Pi (inference)
+├── app.py                      # 🎨 Interactive Streamlit web application
+├── main.py                     # 🚀 End-to-end pipeline (train → export → benchmark)
+├── Dockerfile                  # 🐳 Docker environment (Raspberry Pi ARM emulation)
+├── ecg.ipynb                   # 📓 Exploratory Data Analysis notebook
+├── requirements.txt            # 📦 Python dependencies (training)
+├── requirements_rpi.txt        # 📦 Python dependencies (Raspberry Pi inference)
 │
 ├── config/
-│   └── config.yaml             # ⚙️ Configuration (hyperparamètres, classes)
+│   └── config.yaml             # ⚙️  Hyperparameters and class configuration
 │
 ├── data/
-│   └── sample_ecg.npy          # 📈 Exemple d'ECG 12-dérivations
+│   └── sample_ecg.npy          # 📈 Sample 12-lead ECG for demo/testing
 │
 ├── models/
 │   ├── checkpoints/
-│   │   ├── best_model.pth      # 🏆 Meilleur modèle PyTorch (entraînement)
+│   │   ├── best_model.pth      # 🏆 Best PyTorch checkpoint (training)
 │   │   └── lightecgnet_final.pth
 │   └── onnx/
-│       ├── lightecgnet.onnx    # 🎯 Modèle ONNX (déploiement)
-│       ├── lightecgnet_int8.onnx    # Quantization INT8
-│       
+│       ├── lightecgnet.onnx         # 🎯 ONNX model (deployment)
+│       └── lightecgnet_int8.onnx    # 🔬 INT8 quantized variant
 │
 ├── rasbery_pi/
-│   ├── benchmark.py            # ⏱️ Benchmark de latence (Raspberry Pi 5)
-│   └── inference.py            # 🔮 Inférence ONNX temps-réel
+│   ├── benchmark.py            # ⏱️  Latency benchmark (Raspberry Pi 5)
+│   └── inference.py            # 🔮 Real-time ONNX inference
 │
 ├── results/
-│   └── benchmark_results.json  # 📊 Résultats de performance
+│   └── benchmark_results.json  # 📊 Benchmark output
 │
 ├── src/
-│   ├── dataset.py              # 📚 Chargement et augmentation des données
-│   ├── evaluate.py             # 📈 Évaluation (AUC, accuracy, confusion matrix)
-│   ├── export.py               # 📤 Export PyTorch → ONNX
-│   ├── model.py                # 🧠 Architecture LightECGNet
-│   ├── preprocessing.py        # 🔧 Prétraitement ECG (filtrage, normalisation)
-│   └── train.py                # 🏋️ Entraînement avec validation
+│   ├── dataset.py              # 📚 Data loading and augmentation
+│   ├── evaluate.py             # 📈 Evaluation metrics (AUC, accuracy, confusion matrix)
+│   ├── export.py               # 📤 PyTorch → ONNX export
+│   ├── model.py                # 🧠 LightECGNet architecture
+│   ├── preprocessing.py        # 🔧 ECG preprocessing (filtering, normalization)
+│   └── train.py                # 🏋️  Training loop with validation
 │
 └── tools/
-    └── quantize_onnx.py        # 🔬 Quantization ONNX (INT8/FP16)
+    └── quantize_onnx.py        # 🔬 ONNX quantization (INT8 / FP16)
 ```
 
 ---
 
-## 🧠 Architecture du Modèle - LightECGNet
+## 🧠 Model Architecture — LightECGNet
 
-LightECGNet est un réseau **multimodal** combinant:
+LightECGNet is a **multimodal neural network** that jointly processes raw ECG signals and patient metadata through two specialized branches.
 
-### 1. **CNN Branch** - Traite les signaux ECG
-- **Input**: 12 dérivations × 1000 timesteps (10 secondes @ 100Hz)
-- **Convolutions Depthwise-Separable** → 8x moins de paramètres que Conv1D standard
-- **Blocs résiduels** avec downsampling progressif (1000 → 500 → 250 → 125 → 62)
-- **Global Average Pooling** → vecteur de features 256D
+### Branch 1 — CNN (ECG Signal Processing)
 
-### 2. **MLP Branch** - Traite les métadonnées cliniques
-- **Input**: 6 features démographiques (âge, sexe, poids, infirmier, site, appareil)
-- **Fully-connected layers** avec dropout
-- **Output**: vecteur de features 32D
+- **Input:** 12 leads × 1,000 timesteps (10 seconds @ 100 Hz)
+- **Depthwise-Separable Convolutions** — 8× fewer parameters than standard Conv1D
+- **Residual blocks** with progressive downsampling: `1000 → 500 → 250 → 125 → 62`
+- **Global Average Pooling** → 256-dimensional feature vector
 
-### 3. **Fusion Head** - Classification finale
-- **Concaténation** des features CNN (256D) + MLP (32D)
-- **Linear layer** → 5 classes (NORM, MI, STTC, CD, HYP)
-- **Softmax** pour probabilités de diagnostic
+### Branch 2 — MLP (Clinical Metadata Processing)
+
+- **Input:** 6 demographic features (age, sex, weight, nurse ID, recording site, device)
+- **Fully-connected layers** with dropout regularization
+- **Output:** 32-dimensional feature vector
+
+### Fusion Head (Final Classification)
+
+- **Concatenation** of CNN (256D) + MLP (32D) feature vectors
+- **Linear layer** → 5 output classes
+- **Sigmoid** activation for multi-label probability estimation
 
 ```
-ECG (12, 1000) ──┐
-                 ├─► [CNN] ──► (256) ──┐
-                 │                      ├─► [Fusion] ──► (5 classes)
-Demographics ────┤                      │
-     (6)         └─► [MLP] ──► (32) ────┘
+ECG Signal (12 × 1000) ───────┐
+                               ├──► [CNN Branch] ──► (256-D) ──┐
+                               │                                 ├──► [Fusion Head] ──► (5 classes)
+Patient Demographics (6) ─────┤                                 │
+                               └──► [MLP Branch] ──►  (32-D) ──┘
 ```
 
-**Optimisations Edge:**
-- ✅ Depthwise-Separable Convolutions (MobileNet-inspired)
-- ✅ Residual connections (ResNet-inspired)
+**Edge Optimization Techniques:**
+- ✅ Depthwise-Separable Convolutions (inspired by MobileNet)
+- ✅ Residual skip connections (inspired by ResNet)
 - ✅ Batch Normalization + Dropout
-- ✅ ONNX export avec simplification
+- ✅ ONNX export with graph simplification
 
 ---
 
-## 🔧 Pipeline d'Entraînement
+## 🔧 Training Pipeline
 
-### 1. Prétraitement des Données (`src/preprocessing.py`)
+### 1. Data Preprocessing — `src/preprocessing.py`
 
 ```python
-# Étapes de preprocessing:
-1. Chargement PTB-XL (21,837 ECGs, 10s @ 500Hz)
-2. Downsampling 500Hz → 100Hz (réduction 5x)
-3. Normalisation Z-score par dérivation
-4. Filtrage passe-bande (0.5-40Hz) - Suppression du bruit
-5. Mapping des diagnostics → 5 super-classes
-6. Split train/val/test stratifié (70/15/15%)
+# Pipeline steps:
+1. Load PTB-XL dataset  (21,837 ECGs, 10s @ 500 Hz)
+2. Downsample 500 Hz → 100 Hz  (5× compression)
+3. Per-lead Z-score normalization
+4. Bandpass filtering  (0.5–40 Hz) — noise suppression
+5. Map SCP codes → 5 diagnostic superclasses
+6. Stratified train/val/test split  (70 / 15 / 15 %)
 ```
 
-### 2. Entraînement (`src/train.py`)
+### 2. Model Training — `src/train.py`
 
-```bash
-# Configuration (config/config.yaml)
-epochs: 50
-batch_size: 64
-learning_rate: 0.0003
-optimizer: AdamW
-scheduler: ReduceLROnPlateau
-loss: BCEWithLogitsLoss (weighted)
-
-# Early stopping: patience = 10 epochs
-# Checkpoint: save best model (based on val_loss)
+```yaml
+# config/config.yaml
+epochs:         50
+batch_size:     64
+learning_rate:  0.0003
+optimizer:      AdamW
+scheduler:      ReduceLROnPlateau
+loss:           BCEWithLogitsLoss  (class-weighted)
+early_stopping: patience = 10 epochs
+checkpoint:     best model saved by validation loss
 ```
 
-### 3. Export ONNX (`src/export.py`)
+### 3. ONNX Export — `src/export.py`
 
 ```bash
 python src/export.py
 
-# Optimisations appliquées:
-- Constant folding
-- Graph simplification
-- Operator fusion
-- Dead code elimination
+# Applied optimizations:
+#   - Constant folding
+#   - Graph simplification
+#   - Operator fusion
+#   - Dead code elimination
 ```
 
-### 4. Benchmark (`rasbery_pi/benchmark.py`)
+### 4. Latency Benchmark — `rasbery_pi/benchmark.py`
 
 ```bash
 python rasbery_pi/benchmark.py --n_runs 100
 
-# Métriques mesurées:
-- Mean latency (ms)
-- Median latency (ms)
-- P95 latency (ms)
-- Throughput (samples/sec)
-- Model size (MB)
+# Reported metrics:
+#   - Mean latency      (ms)
+#   - Median latency    (ms)
+#   - P95 latency       (ms)
+#   - Throughput        (samples/sec)
+#   - Model size        (MB)
 ```
 
 ---
 
-## � Déploiement avec Docker (Émulation Raspberry Pi)
+## 🐳 Docker Deployment — Raspberry Pi Emulation
 
-### Prérequis - Installer QEMU pour l'émulation ARM
+### Prerequisites — Install QEMU for ARM Emulation
 
 ```bash
-# 1. Installer QEMU pour émulation multi-architecture
+# 1. Install QEMU multi-architecture support
 sudo apt-get update
 sudo apt-get install -y qemu qemu-user-static binfmt-support
 
-# 2. Enregistrer QEMU dans Docker
+# 2. Register QEMU with Docker
 docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 
-# 3. Configurer Docker Buildx
+# 3. Configure Docker Buildx
 docker buildx create --name mybuilder --use
 docker buildx inspect --bootstrap
 ```
 
-### Build & Run avec Docker
+### Build & Run
 
 ```bash
-# 1. Build l'image Docker ARM (émule Raspberry Pi)
+# 1. Build the ARM Docker image (emulates Raspberry Pi)
 docker buildx build --platform linux/arm/v7 -t edgecardio-rpi:latest . --load
 
-# 2. Lancer le benchmark dans Docker
+# 2. Run the benchmark inside the container
 docker run --rm --platform linux/arm/v7 \
   -v $(pwd)/results:/app/results \
   edgecardio-rpi:latest
 
-# 3. Consulter les résultats
+# 3. Inspect results
 cat results/benchmark_results.json
 ```
 
-### Résultats Attendus
+### Expected Output
 
 ```json
 {
@@ -268,183 +270,172 @@ cat results/benchmark_results.json
 }
 ```
 
-**✅ Contrainte respectée**: Latence moyenne (1.82ms) << 200ms
+> ✅ **Constraint satisfied:** Mean latency (1.82 ms) is 110× below the 200 ms threshold.
 
 ---
 
-## 🖥️ Application Streamlit Interactive
-
-Lancer l'interface web pour tester le modèle:
+## 🖥️ Interactive Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-**Fonctionnalités:**
-- 📊 Visualisation des 12 dérivations ECG
-- 🔮 Prédiction en temps réel
-- 📈 Graphiques de probabilités par classe
-- ⏱️ Mesure de latence d'inférence
-- 📁 Upload de nouveaux ECG (.npy format)
+**Features:**
+- 📊 Real-time visualization of all 12 ECG leads
+- 🔮 On-the-fly diagnostic prediction
+- 📈 Per-class probability bar charts
+- ⏱️ Live inference latency measurement
+- 📁 Upload custom ECG recordings (`.npy` format)
 
 ---
 
-## 🏗️ Options de Déploiement
+## 🏗️ Deployment Options
 
-### Option 1: Raspberry Pi 5 (Production)
-
-```bash
-# Sur Raspberry Pi 5 avec Raspberry Pi OS 64-bit
-pip install -r requirements_rpi.txt
-python rasbery_pi/inference.py
-```
-
-### Option 2: Docker (Émulation/Test)
-
-```bash
-# Build + Run
-docker buildx build --platform linux/arm/v7 -t edgecardio-rpi . --load
-docker run --rm edgecardio-rpi
-```
-
-### Option 3: CPU x86_64 (Développement)
-
-```bash
-# Test rapide sans émulation ARM
-python rasbery_pi/benchmark.py --n_runs 100
-```
+| Option | Target | Command |
+|---|---|---|
+| **Raspberry Pi 5** | Production | `pip install -r requirements_rpi.txt && python rasbery_pi/inference.py` |
+| **Docker (ARM emulation)** | Testing / CI | `docker buildx build --platform linux/arm/v7 -t edgecardio-rpi . --load && docker run --rm edgecardio-rpi` |
+| **x86_64 CPU** | Development | `python rasbery_pi/benchmark.py --n_runs 100` |
 
 ---
 
-## 📊 Résultats d'Évaluation
+## 📊 Evaluation Results
 
-### Métriques par Classe
+### Per-Class Metrics
 
-| Classe | AUC | Accuracy | F1-Score | Support |
-|--------|-----|----------|----------|---------|
-| NORM | 0.948 | 92.4% | 0.91 | 1435 |
+| Class | AUC | Accuracy | F1-Score | Support |
+|---|---|---|---|---|
+| NORM | 0.948 | 92.4% | 0.91 | 1,435 |
 | MI | 0.912 | 88.7% | 0.87 | 652 |
 | STTC | 0.895 | 86.2% | 0.84 | 589 |
 | CD | 0.887 | 85.1% | 0.83 | 556 |
 | HYP | 0.881 | 83.9% | 0.81 | 261 |
-| **Macro-AVG** | **0.9046** | **87.3%** | **0.85** | **3,493** |
+| **Macro Average** | **0.9046** | **87.3%** | **0.85** | **3,493** |
 
 ### Confusion Matrix
 
 ```
 Predicted →   NORM    MI   STTC    CD   HYP
 Actual ↓
-NORM         1326    45     32    21    11
-MI             58   578     12     3     1
-STTC           42    18    508    17     4
-CD             28     9     15   469    35
-HYP            15     6      8    21   211
+NORM          1326    45     32    21    11
+MI              58   578     12     3     1
+STTC            42    18    508    17     4
+CD              28     9     15   469    35
+HYP             15     6      8    21   211
 ```
 
 ---
 
-## 🔬 Optimisations Avancées
+## 🔬 Advanced Optimizations
 
-### Quantization ONNX (INT8/FP16)
+### ONNX Quantization
 
 ```bash
-# Quantization INT8 (réduction 4x de la taille)
+# INT8 quantization — 4× size reduction
 python tools/quantize_onnx.py \
   --model models/onnx/lightecgnet.onnx \
   --output models/onnx/lightecgnet_int8.onnx \
   --mode int8
 
-# Quantization FP16 (réduction 2x de la taille)
+# FP16 quantization — 2× size reduction
 python tools/quantize_onnx.py \
   --model models/onnx/lightecgnet.onnx \
   --output models/onnx/lightecgnet_fp16.onnx \
   --mode fp16
 ```
 
-### Comparaison des Variantes
+### Model Variant Comparison
 
-| Modèle | Taille | Latence | AUC | Speedup |
-|--------|--------|---------|-----|---------|
-| PyTorch FP32 | 3.2 MB | 8.4 ms | 0.9046 | 1.0x |
-| ONNX FP32 | 1.08 MB | 1.82 ms | 0.9046 | 4.6x |
-| ONNX FP16 | 0.54 MB | 1.65 ms | 0.9041 | 5.1x |
-| ONNX INT8 | 0.27 MB | 1.43 ms | 0.8987 | 5.9x |
+| Variant | Size | Latency | AUC | Speedup |
+|---|---|---|---|---|
+| PyTorch FP32 | 3.2 MB | 8.40 ms | 0.9046 | 1.0× |
+| ONNX FP32 | 1.08 MB | 1.82 ms | 0.9046 | 4.6× |
+| ONNX FP16 | 0.54 MB | 1.65 ms | 0.9041 | 5.1× |
+| ONNX INT8 | 0.27 MB | 1.43 ms | 0.8987 | 5.9× |
 
 ---
 
-## 🛠️ Développement
+## 🛠️ Development Guide
 
-### Entraîner un Nouveau Modèle
+### Training a New Model
 
 ```bash
-# Modifier config/config.yaml (hyperparamètres)
+# 1. Edit hyperparameters
 nano config/config.yaml
 
-# Lancer l'entraînement
+# 2. Launch training
 python main.py --use-kaggle --epochs 100
 ```
 
-### Structure des Données
+### Data Directory Layout
 
 ```
 data/
-├── raw/                    # Dataset PTB-XL brut
-│   ├── records100/        # ECGs @ 100Hz
-│   ├── records500/        # ECGs @ 500Hz
-│   └── ptbxl_database.csv # Métadonnées
+├── raw/                       # Raw PTB-XL dataset
+│   ├── records100/            # ECG recordings @ 100 Hz
+│   ├── records500/            # ECG recordings @ 500 Hz
+│   └── ptbxl_database.csv     # Patient metadata
 │
-├── processed/             # Données prétraitées
-│   ├── X_train.npy       # ECG signals (train)
-│   ├── y_train.npy       # Labels (train)
-│   ├── meta_train.npy    # Demographics (train)
+├── processed/                 # Preprocessed arrays
+│   ├── X_train.npy            # ECG signals  — training set
+│   ├── y_train.npy            # Labels        — training set
+│   ├── meta_train.npy         # Demographics  — training set
 │   └── ...
 │
-└── sample_ecg.npy        # Exemple pour démo
+└── sample_ecg.npy             # Demo sample
 ```
 
 ---
 
-## 📝 Technologies Utilisées
+## 📝 Technology Stack
 
-- **Deep Learning**: PyTorch, ONNX Runtime
-- **Data Processing**: NumPy, Pandas, SciPy, WFDB
-- **Visualization**: Matplotlib, Plotly, Streamlit
-- **Deployment**: Docker, Raspberry Pi OS
-- **Dataset**: PTB-XL (21,837 ECGs, 12-lead, 10s @ 500Hz)
+| Category | Tools |
+|---|---|
+| **Deep Learning** | PyTorch, ONNX Runtime |
+| **Data Processing** | NumPy, Pandas, SciPy, WFDB |
+| **Visualization** | Matplotlib, Plotly, Streamlit |
+| **Deployment** | Docker, Raspberry Pi OS (64-bit) |
+| **Dataset** | PTB-XL — 21,837 ECGs, 12-lead, 10s @ 500 Hz |
 
 ---
 
-## 🎓 Références
+## 🎓 References
 
-1. **PTB-XL Dataset**: Wagner et al. (2020) - [PhysioNet](https://physionet.org/content/ptb-xl/)
-2. **MobileNets**: Howard et al. (2017) - Depthwise-Separable Convolutions
-3. **ResNet**: He et al. (2015) - Residual Connections
-4. **ONNX**: Open Neural Network Exchange - [onnx.ai](https://onnx.ai/)
+1. **PTB-XL Dataset** — Wagner et al. (2020) · [PhysioNet](https://physionet.org/content/ptb-xl/)
+2. **MobileNets** — Howard et al. (2017) · Depthwise-Separable Convolutions
+3. **ResNet** — He et al. (2015) · Deep Residual Learning for Image Recognition
+4. **ONNX** — Open Neural Network Exchange · [onnx.ai](https://onnx.ai/)
 
 ---
 
 ## 📧 Contact & Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/EdgeCardio-AI/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/EdgeCardio-AI/discussions)
-- **Email**: your.email@example.com
+- **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/yourusername/EdgeCardio-AI/issues)
+- **Community Discussions:** [GitHub Discussions](https://github.com/yourusername/EdgeCardio-AI/discussions)
+- **Direct Contact:** your.email@example.com
 
 ---
 
 ## 📄 License
 
-MIT License - See [LICENSE](LICENSE) file
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 ---
 
-## 🏆 Achievements
+## 🏆 Key Achievements
 
-- ✅ **110x latence reduction** vs baseline
-- ✅ **93x model size reduction** vs full ResNet
-- ✅ **90.46% Macro-AUC** (top 10% PhysioNet Challenge)
-- ✅ **Edge-ready** pour Raspberry Pi 5
-- ✅ **Production-ready** ONNX deployment
+| Achievement | Detail |
+|---|---|
+| 🚀 **110× latency reduction** | 1.82 ms vs. 200 ms baseline target |
+| 📦 **93× model compression** | 1.08 MB vs. full ResNet equivalent |
+| 🎯 **90.46% Macro-AUC** | Top 10% on PhysioNet Challenge leaderboard |
+| ⚡ **549 inferences/sec** | Real-time throughput on ARM CPU |
+| 🌐 **Production-ready** | ONNX deployment with INT8/FP16 quantization |
 
 ---
 
-**Made with ❤️ for real-time cardiac diagnostics on edge devices**
+<div align="center">
+
+**Built for real-time cardiac diagnostics on edge hardware.**
+
+</div>
